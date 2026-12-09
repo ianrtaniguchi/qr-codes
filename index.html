@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="description" content="Crie e baixe QR codes grátis para links, textos e contatos." />
+    <title>Gerador de QR code — taniguchi.dev</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Cpath d='M9 9h18v18H9zm28 0h18v18H37zM9 37h18v18H9zm29 0h7v7h-7zm11 0h6v6h-6zm-11 11h8v7h-8zm12 1h6v6h-6z' fill='%237ee787'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <a class="back" href="https://taniguchi.dev/">← taniguchi.dev</a>
+      <section class="card" aria-labelledby="title">
+        <p class="eyebrow"><span class="dot"></span> FERRAMENTA GRATUITA</p>
+        <h1 id="title">Gerador<br /><span>de QR code</span></h1>
+        <p class="intro">Crie um código para abrir um link, compartilhar um texto ou conectar a uma rede Wi-Fi.</p>
+        <form id="qr-form">
+          <label for="content">Conteúdo do QR code</label>
+          <textarea id="content" rows="4" placeholder="Cole um link ou digite qualquer texto" required></textarea>
+          <div class="options">
+            <label for="size">Tamanho</label>
+            <select id="size"><option value="256">Pequeno (256 px)</option><option value="512" selected>Médio (512 px)</option><option value="1024">Grande (1024 px)</option></select>
+          </div>
+          <button id="generate" type="submit">Gerar QR code <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <section id="result" class="result" hidden aria-label="QR code gerado">
+          <div class="qr-frame"><canvas id="qr-canvas" aria-label="QR code"></canvas></div>
+          <button id="download" class="download" type="button">Baixar PNG ↓</button>
+        </section>
+        <p class="privacy">Seu conteúdo é convertido no navegador e não é enviado para um servidor.</p>
+      </section>
+      <footer>Feito por <a href="https://taniguchi.dev/">Ian Taniguchi</a></footer>
+    </main>
+  </body>
+</html>
